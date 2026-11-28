@@ -155,7 +155,11 @@ function WorkspaceContent({
             <span className={styles.onlineDot} />
             Your content, in your Space
           </div>
-          <SidebarProfile username={actor.username} subtitle={role}>
+          <SidebarProfile
+            username={actor.username}
+            subtitle={role}
+            className={styles.sidebarProfile}
+          >
             <button
               aria-label="Log out"
               className={styles.iconButton}

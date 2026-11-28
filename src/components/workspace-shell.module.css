@@ -130,6 +130,16 @@
   padding: 19px 23px;
 }
 
+.sidebarProfile {
+  gap: 8px;
+  padding-left: 0;
+}
+
+.sidebarProfile .userAvatar {
+  width: 25px;
+  height: 25px;
+}
+
 .userAvatar {
   width: 33px;
   height: 33px;

@@ -177,14 +177,16 @@ export function Empty({
 export function SidebarProfile({
   username,
   subtitle,
+  className,
   children,
 }: {
   username: string;
   subtitle: string;
+  className?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <div className={shellStyles.profile}>
+    <div className={[shellStyles.profile, className].filter(Boolean).join(" ")}>
       <span className={shellStyles.userAvatar}>
         {username.slice(0, 1).toUpperCase()}
       </span>
