@@ -30,7 +30,8 @@
     "health:interactions": "vitest run tests/ui/user-interactions.test.tsx",
     "health:styles": "stylelint --formatter json \"**/*.{css,pcss,postcss}\"",
     "duplication": "jscpd src",
-    "dev:preview": "WATCHPACK_POLLING=true next dev --webpack --hostname 127.0.0.1 --port 3300"
+    "dev:preview": "WATCHPACK_POLLING=true next dev --webpack --hostname 127.0.0.1 --port 3300",
+    "openapi:generate": "node scripts/generate-openapi.mjs"
   },
   "engines": {
     "node": ">=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1"
