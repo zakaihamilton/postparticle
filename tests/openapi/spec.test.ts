@@ -19,4 +19,41 @@ describe("OpenAPI specification", () => {
     expect(body.openapi).toBe("3.1.0");
     expect(body).toEqual(buildOpenApiSpec());
   });
+
+  it("defines IdempotencyKey parameter and attaches it to mutating operations", () => {
+    const spec = buildOpenApiSpec();
+    expect(spec.components.parameters.IdempotencyKey).toEqual({
+      name: "Idempotency-Key",
+      in: "header",
+      required: false,
+      description: "Optional caller-supplied key to safely retry mutating requests without duplicating side effects.",
+      schema: { type: "string", minLength: 1, maxLength: 255 },
+    });
+
+    for (const methods of Object.values(spec.paths)) {
+      for (const [method, operation] of Object.entries(methods)) {
+        const params = (operation as { parameters?: Array<Record<string, unknown>> }).parameters ?? [];
+        const hasIdempotencyRef = params.some((p) => p.$ref === "#/components/parameters/IdempotencyKey");
+        if (method === "post" || method === "put" || method === "patch") {
+          expect(hasIdempotencyRef).toBe(true);
+        } else {
+          expect(hasIdempotencyRef).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("defines RFC 9457 Problem Details ErrorResponse schema", () => {
+    const spec = buildOpenApiSpec();
+    const schema = spec.components.schemas.ErrorResponse as {
+      type: string;
+      required: string[];
+      properties: Record<string, unknown>;
+    };
+    expect(schema.type).toBe("object");
+    expect(schema.required).toEqual(["type", "title", "status", "retryable"]);
+    expect(Object.keys(schema.properties)).toEqual(
+      expect.arrayContaining(["type", "title", "status", "detail", "instance", "retryable", "traceId", "error"]),
+    );
+  });
 });
