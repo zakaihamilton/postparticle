@@ -33,7 +33,7 @@ export default function Welcome() {
           <Link href="/developers">Developers</Link>
           <ThemeSwitch />
           <Link href="/login" className={styles.headerLogin}>
-            Log in <Icon name="arrow" size={15} />
+            Sign in <Icon name="arrow" size={15} />
           </Link>
         </nav>
       </header>
@@ -42,19 +42,19 @@ export default function Welcome() {
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy}>
               <div className={styles.eyebrow}>
-                <span className={styles.accentDot} />A HOME FOR YOUR CONTENT
+                <span className={styles.accentDot} />CONTENT WORKSPACE FOR YOUR WEBSITE
               </div>
               <h1>
-                Manage your website’s{" "}
-                <span className={styles.headlineAccent}>content.</span>
+                Draft privately.
+                <span className={styles.headlineAccent}>Publish when ready.</span>
               </h1>
               <p>
-                A quiet workspace for articles, media, and the details that
-                matter. Write privately. Publish when you’re ready.
+                Manage Markdown articles and media in one workspace. Your site’s API serves only
+                the published version; later edits stay private until you release them.
               </p>
               <div className={styles.actions}>
                 <Link className={styles.primary} href="/login">
-                  Log in to your workspace <Icon name="arrow" size={18} />
+                  Sign in to your workspace <Icon name="arrow" size={18} />
                 </Link>
                 <a className={styles.secondary} href="#the-workflow">
                   Explore the workflow <Icon name="arrow-down" size={16} />
@@ -356,18 +356,6 @@ export default function Welcome() {
                 <p>{item.a}</p>
               </details>
             ))}
-          </div>
-        </section>
-        <section className={styles.closing} data-reveal>
-          <h2>Open your workspace.</h2>
-          <p>Sign in to manage your content, or read the integration guides.</p>
-          <div className={styles.actions}>
-            <Link className={styles.primary} href="/login">
-              Log in to Postparticle <Icon name="arrow" size={18} />
-            </Link>
-            <Link className={styles.secondary} href="/developers">
-              Read developer guides <Icon name="code" size={17} />
-            </Link>
           </div>
         </section>
       </main>
