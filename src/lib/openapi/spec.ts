@@ -227,11 +227,17 @@ function buildOperation(method: HttpMethod, path: string): Record<string, unknow
     schema: { type: "string" },
   }));
   const tag = tagForPath(path);
+  const isMutating = method === "post" || method === "put" || method === "patch";
+  const parameters: Array<Record<string, unknown>> = [{ $ref: "#/components/parameters/XTraceId" }];
+  if (isMutating) {
+    parameters.push({ $ref: "#/components/parameters/IdempotencyKey" });
+  }
+  parameters.push(...pathParams);
   const op: Record<string, unknown> = {
     operationId: toOperationId(method, path),
     summary: `${method.toUpperCase()} ${path}`,
     tags: [tag],
-    parameters: [{ $ref: "#/components/parameters/XTraceId" }, ...pathParams],
+    parameters,
     responses: {
       "200": {
         description: "Success",
@@ -243,7 +249,7 @@ function buildOperation(method: HttpMethod, path: string): Record<string, unknow
       },
     },
   };
-  if (method === "post" || method === "put" || method === "patch") {
+  if (isMutating) {
     op.requestBody = {
       required: false,
       content: { "application/json": { schema: { $ref: "#/components/schemas/GenericJsonObject" } } },
@@ -285,12 +291,28 @@ export function buildOpenApiSpec(): OpenApiDocument {
           description: "Optional cross-block correlation trace identifier.",
           schema: { type: "string", maxLength: 128 },
         },
+        IdempotencyKey: {
+          name: "Idempotency-Key",
+          in: "header",
+          required: false,
+          description: "Optional caller-supplied key to safely retry mutating requests without duplicating side effects.",
+          schema: { type: "string", minLength: 1, maxLength: 255 },
+        },
       },
       schemas: {
         ErrorResponse: {
           type: "object",
-          required: ["error"],
-          properties: { error: { type: "string" } },
+          required: ["type", "title", "status", "retryable"],
+          properties: {
+            type: { type: "string", description: "URI reference identifying the problem type (RFC 9457)." },
+            title: { type: "string", description: "Short, human-readable summary of the problem type." },
+            status: { type: "integer", description: "HTTP status code." },
+            detail: { type: "string", description: "Human-readable explanation specific to this occurrence." },
+            instance: { type: "string", description: "URI reference identifying the specific occurrence." },
+            retryable: { type: "boolean", description: "Whether the caller may safely retry the request." },
+            traceId: { type: "string", description: "Correlation trace ID (mirrors X-Trace-Id)." },
+            error: { type: "string", description: "Legacy/compact error message alias." },
+          },
         },
         GenericJsonObject: {
           type: "object",
