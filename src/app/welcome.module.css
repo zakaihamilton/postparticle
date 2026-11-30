@@ -290,10 +290,6 @@
   font-family: var(--font-editorial), Georgia, serif;
   font-weight: 400;
   letter-spacing: -1.2px;
-}
-
-.sectionHeading h2,
-.integrationCopy h2 {
   line-height: 1.15;
   font-size: clamp(36px, 4vw, 50px);
 }
