@@ -7,7 +7,7 @@ export interface StoredIdempotentResponse {
   createdAt: number;
 }
 
-export interface IdempotencyStore {
+interface IdempotencyStore {
   get(key: string): Promise<StoredIdempotentResponse | null> | StoredIdempotentResponse | null;
   set(key: string, response: StoredIdempotentResponse, ttlMs: number): Promise<void> | void;
   acquireLock(key: string, ttlMs: number): Promise<boolean> | boolean;
