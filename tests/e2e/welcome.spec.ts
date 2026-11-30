@@ -7,7 +7,7 @@ test("welcome animations finish, publishing is repeatable, and both themes remai
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Manage your website’s content.",
+    "Draft privately.",
   );
   for (const selector of [
     "#product",
