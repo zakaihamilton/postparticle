@@ -40,7 +40,7 @@ test("public welcome leads to Perminister sign-in, supports themes and reduced m
     path: `test-results/welcome-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByRole("link", { name: "Log in", exact: true }).click();
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/127\.0\.0\.1:3102\/oauth\/authorize/);
   await expect(page.getByRole("heading", { name: "Perminister sign-in" })).toBeVisible();
 });
