@@ -47,7 +47,7 @@ async function expectNoPageOverflow(page: Page, width: number) {
       overflowingElements,
     };
   });
-  expect(layout.documentWidth, `page overflowed at ${width}px: ${JSON.stringify(layout)}`).toBeLessThanOrEqual(
+  expect.soft(layout.documentWidth, `page overflowed at ${width}px: ${JSON.stringify(layout)}`).toBeLessThanOrEqual(
     width,
   );
 }
@@ -201,7 +201,7 @@ test("account header stays in one row without control collisions", async ({
         layout.header!.right - 8,
       );
 
-      await expect(page).toHaveScreenshot(
+      await expect.soft(page).toHaveScreenshot(
         `account-${viewport.name}-${theme}.png`,
         { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.015 },
       );
