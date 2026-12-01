@@ -106,7 +106,7 @@ test("welcome page keeps its theme control clear of Log in", async ({ page }) =>
       }
       expect(layout.login!.right).toBeLessThanOrEqual(layout.header!.right - 8);
 
-      await expect(page).toHaveScreenshot(
+      await expect.soft(page).toHaveScreenshot(
         `welcome-${viewport.name}-${theme}.png`,
         { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.015 },
       );
@@ -273,7 +273,7 @@ test("workspace preview preserves spacing without horizontal overflow", async ({
         );
       }
 
-      await expect(page).toHaveScreenshot(
+      await expect.soft(page).toHaveScreenshot(
         `workspace-${viewport.name}-${theme}.png`,
         { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.015 },
       );
