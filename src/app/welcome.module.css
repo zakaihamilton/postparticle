@@ -290,10 +290,6 @@
   font-family: var(--font-editorial), Georgia, serif;
   font-weight: 400;
   letter-spacing: -1.2px;
-}
-
-.sectionHeading h2,
-.integrationCopy h2 {
   line-height: 1.15;
   font-size: clamp(36px, 4vw, 50px);
 }
@@ -865,8 +861,8 @@
 
 @media (max-width: 1100px) {
   .heroLayout {
-    gap: 32px;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
   .hero h1 {
@@ -894,11 +890,6 @@
 }
 
 @media (max-width: 800px) {
-  .heroLayout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .hero h1 {
     max-width: 650px;
     margin-left: 0;
