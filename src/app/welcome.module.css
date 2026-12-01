@@ -70,6 +70,12 @@
   padding: 10px 12px;
 }
 
+.header nav > :global(.pf-product-switcher-public) {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
 .hero {
   position: relative;
   padding: 60px 40px 80px;
@@ -932,6 +938,11 @@
   .header nav > div {
     min-width: 140px;
     width: 140px;
+  }
+
+  .header nav > :global(.pf-product-switcher-public) {
+    width: auto;
+    min-width: 0;
   }
 
   .header nav > div > button {
