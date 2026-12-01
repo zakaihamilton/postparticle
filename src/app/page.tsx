@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductSwitcher } from "panel-frame-ui";
 import { Brand, Icon, ThemeSwitch } from "@/components/ui";
 import { WelcomePreview } from "@/components/welcome-preview";
 import WelcomeReveal from "@/components/welcome-reveal";
+import { SUITE_PRODUCTS, SUITE_PRODUCT_LINKS_DISABLED } from "@/lib/suite-products";
 import styles from "./welcome.module.css";
 
 const questions = [
@@ -29,6 +31,12 @@ export default function Welcome() {
       <header className={styles.header}>
         <Brand />
         <nav aria-label="Welcome navigation">
+          <ProductSwitcher
+            className="pf-product-switcher-public"
+            currentProductId="postparticle"
+            disabled={SUITE_PRODUCT_LINKS_DISABLED}
+            products={SUITE_PRODUCTS}
+          />
           <a href="#the-workflow">How it works</a>
           <Link href="/developers">Developers</Link>
           <ThemeSwitch />
