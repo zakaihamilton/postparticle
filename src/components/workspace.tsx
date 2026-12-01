@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { DashboardShell as PanelFrameDashboardShell, ProductSwitcher } from "panel-frame-ui";
+import { DashboardShell as PanelFrameDashboardShell } from "panel-frame-ui";
 import { type ComponentProps, useState } from "react";
 import type {
   Actor,
@@ -12,7 +12,6 @@ import type {
   WorkspaceDashboardResult,
 } from "@/lib/types";
 import { ContentList, Dashboard } from "./content-list";
-import { SUITE_PRODUCTS, SUITE_PRODUCT_LINKS_DISABLED } from "@/lib/suite-products";
 import {
   GuardedLink as Link,
   NavigationGuardProvider,
@@ -97,13 +96,6 @@ function WorkspaceContent({
   return (
     <PanelFrameDashboardShell
       brand={<BrandContent />}
-      productSwitcher={
-        <ProductSwitcher
-          currentProductId="postparticle"
-          disabled={SUITE_PRODUCT_LINKS_DISABLED}
-          products={SUITE_PRODUCTS}
-        />
-      }
       sidebarContext={
         <Link href="/projects" className={styles.projectSwitch}>
           <span className={primitives.projectAvatar}>{project.name[0]}</span>
