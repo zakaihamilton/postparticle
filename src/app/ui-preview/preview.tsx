@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PreviewDropdown, PreviewToolbar } from "ui-preview-kit";
 import { AccountArea } from "@/components/account-area";
 import ProjectPicker from "@/components/project-picker";
@@ -191,12 +191,25 @@ function fixture(scenario: Scenario): WorkspaceDashboardResult {
     error: "",
   };
 }
-export default function Preview() {
+const previewScreens: readonly Screen[] = [
+  "overview", "articles", "documents", "editor", "existing-article", "document-editor",
+  "new-document", "media-details", "members", "project-admin", "project-create",
+  "platform-accounts", "platform-account-create", "platform-account-reset",
+  "project-picker", "account", "media", "settings",
+];
+
+export default function Preview({ initial }: { initial?: { screen?: string; scenario?: string } }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [previewRole, setPreviewRole] = useState<Role>("admin");
-  const [screen, setScreen] = useState<Screen>("overview");
+  const [screen, setScreen] = useState<Screen>(
+    previewScreens.find((item) => item === initial?.screen) ?? "overview",
+  );
   const [articleScenario, setArticleScenario] =
     useState<ArticleScenario>("published");
-  const [scenario, setScenario] = useState<Scenario>("populated");
+  const [scenario, setScenario] = useState<Scenario>(
+    scenarioOptions.find((item) => item.value === initial?.scenario)?.value ?? "populated",
+  );
   const previewProject = useMemo(
     () =>
       scenario === "long-names"
@@ -466,7 +479,7 @@ export default function Preview() {
     return { rows, recordCount: rows.length, activeCount: rows.length };
   }, [scenario, screen]);
   return (
-    <>
+    <div data-preview-screen={screen} data-preview-ready={ready}>
       <PreviewToolbar
         subtitle="Synthetic data · local preview"
         note="Workspace links and logout are disabled."
@@ -689,6 +702,6 @@ export default function Preview() {
           />
         )}
       </div>
-    </>
+    </div>
   );
 }
