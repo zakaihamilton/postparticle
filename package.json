@@ -26,7 +26,7 @@
     "example:build": "next build examples/next-blog",
     "example:start": "next start examples/next-blog",
     "health:a11y": "pnpm run build && pnpm run example:build && playwright test tests/e2e/guardrails.spec.ts --project=desktop --grep=WCAG",
-    "health:visual": "if [ \"$RUN_UI_VISUAL\" = \"1\" ]; then playwright test --config=playwright.ui-audit.config.ts; else if [ \"$RUN_VISUAL_REGRESSION\" = \"1\" ] || [ \"$(uname)\" = \"Darwin\" ]; then pnpm run build && pnpm run example:build && playwright test tests/e2e/guardrails.spec.ts --project=desktop; else echo \"Visual regression runs in the macOS guardrail job.\"; fi; fi",
+    "health:visual": "playwright test --config=playwright.ui-audit.config.ts",
     "health:interactions": "vitest run tests/ui/user-interactions.test.tsx",
     "health:styles": "stylelint --formatter json \"**/*.{css,pcss,postcss}\"",
     "duplication": "jscpd src",
@@ -35,7 +35,7 @@
     "health:monorepo": "syncpack lint",
     "health:coverage": "c8 --all --reporter=text pnpm run test",
     "health:ui": "ui-preview check --format json",
-    "health:visual:preview": "playwright test --config=playwright.ui-audit.config.ts"
+    "health:visual:guardrails": "if [ \"$RUN_VISUAL_REGRESSION\" = \"1\" ] || [ \"$(uname)\" = \"Darwin\" ]; then pnpm run build && pnpm run example:build && playwright test tests/e2e/guardrails.spec.ts --project=desktop; else echo \"Visual regression runs in the macOS guardrail job.\"; fi"
   },
   "engines": {
     "node": ">=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1"
