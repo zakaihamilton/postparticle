@@ -1,0 +1,93 @@
+{
+  "baseURL": "http://127.0.0.1:3314",
+  "server": {
+    "command": [
+      "env",
+      "WATCHPACK_POLLING=true",
+      "node",
+      "node_modules/next/dist/bin/next",
+      "dev",
+      "--webpack",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "3314"
+    ],
+    "timeoutMs": 180000
+  },
+  "screens": [
+    {
+      "name": "overview",
+      "path": "/ui-preview?screen=overview",
+      "readySelector": "[data-preview-screen=\"overview\"][data-preview-ready=\"true\"] main"
+    },
+    {
+      "name": "articles",
+      "path": "/ui-preview?screen=articles",
+      "readySelector": "[data-preview-screen=\"articles\"][data-preview-ready=\"true\"] main"
+    },
+    {
+      "name": "existing-article",
+      "path": "/ui-preview?screen=existing-article",
+      "readySelector": "[data-preview-screen=\"existing-article\"][data-preview-ready=\"true\"] main"
+    }
+  ],
+  "viewports": [
+    {
+      "name": "desktop-light",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light"
+    },
+    {
+      "name": "mobile-dark",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark"
+    }
+  ],
+  "checks": {
+    "overflow": "error",
+    "contrast": "off",
+    "clipping": "warning"
+  },
+  "design": {
+    "selectors": [
+      "main",
+      "main h1",
+      "main h2",
+      "main h3",
+      "main p",
+      "main button",
+      "main input",
+      "main th",
+      "main td",
+      "main [class*=\"metric\"]"
+    ],
+    "properties": [
+      "margin-top",
+      "margin-right",
+      "margin-bottom",
+      "margin-left",
+      "padding-top",
+      "padding-right",
+      "padding-bottom",
+      "padding-left",
+      "row-gap",
+      "column-gap",
+      "font-family",
+      "font-size",
+      "font-weight",
+      "line-height",
+      "color",
+      "background-color",
+      "border-radius"
+    ]
+  },
+  "clippingSelectors": [
+    "main h1",
+    "main h2",
+    "main h3",
+    "main p"
+  ]
+}
