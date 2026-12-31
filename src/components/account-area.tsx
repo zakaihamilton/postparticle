@@ -127,7 +127,7 @@ export function AccountArea({
               actor={actor}
               onBeforeChange={onBeforeOrganizationChange}
             />
-            <ThemeSwitch />
+            <ThemeSwitch header />
             <button
               className={`${primitives.ghost} ${styles.accountLogoutButton}`}
               type="button"

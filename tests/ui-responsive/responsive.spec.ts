@@ -56,6 +56,32 @@ async function waitForStableFonts(page: Page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+async function expectHeaderValuesVisible(page: Page, width: number) {
+  const values = await page.evaluate(() => {
+    const selectors = [
+      ".pf-theme-select .pf-select-current-value > span:last-child",
+      ".pf-select-context .pf-select-current-copy strong",
+    ];
+    return selectors.map((selector) => {
+      const element = document.querySelector<HTMLElement>(selector);
+      return element
+        ? { width: element.clientWidth, scrollWidth: element.scrollWidth }
+        : null;
+    });
+  });
+  expect(values[0], "theme value should be visible").not.toBeNull();
+  expect(values[0]!.width).toBeGreaterThan(0);
+  expect(values[0]!.scrollWidth, "theme value should not be clipped").toBeLessThanOrEqual(
+    values[0]!.width + 1,
+  );
+  if (width <= 780 && values[1]) {
+    expect(values[1].width).toBeGreaterThan(0);
+    expect(values[1].scrollWidth, "organization value should wrap").toBeLessThanOrEqual(
+      values[1].width + 1,
+    );
+  }
+}
+
 test("welcome page keeps its theme control clear of Log in", async ({ page }) => {
   for (const theme of themes) {
     for (const viewport of viewports) {
@@ -114,7 +140,7 @@ test("welcome page keeps its theme control clear of Log in", async ({ page }) =>
   }
 });
 
-test("account header stays in one row without control collisions", async ({
+test("account header keeps controls visible without collisions", async ({
   page,
 }) => {
   for (const theme of themes) {
@@ -127,6 +153,7 @@ test("account header stays in one row without control collisions", async ({
       ).toBeVisible();
       await waitForStableFonts(page);
       await expectNoPageOverflow(page, viewport.width);
+      await expectHeaderValuesVisible(page, viewport.width);
 
       const layout = await page.evaluate(() => {
         const header = document.querySelector('[class*="topbar"]');
@@ -171,7 +198,12 @@ test("account header stays in one row without control collisions", async ({
         layout.title!.top < layout.actions!.bottom &&
         layout.title!.bottom > layout.actions!.top;
       expect(titleActionsOverlap, "account title should stay clear of controls").toBe(false);
-      if (viewport.width <= 700 || viewport.width >= 900) {
+      if (viewport.width <= 780) {
+        expect(
+          layout.title!.bottom,
+          "mobile controls should sit below the title",
+        ).toBeLessThanOrEqual(layout.actions!.top);
+      } else if (viewport.width >= 900) {
         expect(
           Math.abs(layout.title!.centerY - layout.actions!.centerY),
           "mobile and desktop account header title and controls should share a row",
@@ -219,9 +251,10 @@ test("workspace preview preserves spacing without horizontal overflow", async ({
       await expect(page.getByRole("heading", { name: /Hello, Alex Morgan/ })).toBeVisible();
       await waitForStableFonts(page);
       await expectNoPageOverflow(page, viewport.width);
+      await expectHeaderValuesVisible(page, viewport.width);
 
       const layout = await page.evaluate(() => {
-        const toolbar = document.querySelector('[class*="sharedToolbar"]');
+        const toolbar = document.querySelector(".pf-dashboard-toolbar");
         const location = toolbar?.querySelector('[class*="toolbarLocation"]');
         const actions = toolbar?.querySelector('[class*="accountHeaderActions"]');
         const organization = actions?.children.item(0);
@@ -279,4 +312,23 @@ test("workspace preview preserves spacing without horizontal overflow", async ({
       );
     }
   }
+});
+
+test("mobile header controls expose their full values and remain usable", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/ui-preview?screen=overview&scenario=long-names");
+  await expect(page.getByRole("heading", { name: /Hello, Alex Morgan/ })).toBeVisible();
+  await expectHeaderValuesVisible(page, 320);
+
+  const organization = page.locator(".pf-select-context [role=combobox]");
+  await organization.click();
+  await expect(page.getByRole("option", { name: "North Star Press" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(organization).toHaveAttribute("aria-expanded", "false");
+
+  const theme = page.getByRole("combobox", { name: "Color theme" });
+  await theme.click();
+  await page.getByRole("option", { name: "Dark" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expectHeaderValuesVisible(page, 320);
 });

@@ -206,7 +206,7 @@ function WorkspaceContent({
               }
             />
             <span className={styles.projectType}>Content Workspace</span>
-            <ThemeSwitch />
+            <ThemeSwitch header />
           </div>
         </div>
       }

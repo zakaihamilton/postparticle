@@ -78,6 +78,34 @@
     gap: 4px;
   }
 }
+
+@media (max-width: 1100px) {
+  .themeControl.headerThemeControl {
+    flex: 0 0 96px;
+    min-width: 96px;
+    width: 96px;
+  }
+  .themeControl.headerThemeControl:global(.pf-theme-select) :global(.pf-select-trigger) {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 780px) {
+  .themeControl.headerThemeControl {
+    display: grid;
+    grid-template-rows: 18px minmax(40px, 1fr);
+    align-items: stretch;
+    gap: 3px;
+  }
+  .themeControl.headerThemeControl:global(.pf-theme-select) :global(.pf-select-label) {
+    display: block;
+    line-height: 18px;
+  }
+  .themeControl.headerThemeControl:global(.pf-theme-select) :global(.pf-select-trigger) {
+    height: 100%;
+    min-height: 40px;
+  }
+}
 .error,
 .notice {
   padding: 13px 16px;

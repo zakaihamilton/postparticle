@@ -90,22 +90,46 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 780px) {
   .switcher {
+    display: grid;
+    grid-template-rows: 18px minmax(40px, 1fr);
+    align-items: stretch;
+    flex: 1 1 0;
     gap: 3px;
   }
-  .mobileLabel {
+  .switcher .label {
+    display: block;
+    line-height: 18px;
+  }
+  .switcher .mobileLabel {
     display: none;
   }
-  .single,
-  .select {
-    flex: 0 1 64px;
-    width: 64px;
+  .switcher .single,
+  .switcher .select {
+    width: 100%;
     min-width: 0;
-    max-width: 64px;
+    max-width: none;
+  }
+  .single {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .select :global(.pf-select) {
+    height: 100%;
   }
   .select :global(.pf-select.pf-select-context) :global(.pf-select-trigger) {
-    padding: 5px;
-    gap: 3px;
+    height: 100%;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .select :global(.pf-select-context-value) {
+    flex: 1;
+  }
+  .select :global(.pf-select-context-value strong) {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

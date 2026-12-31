@@ -72,8 +72,13 @@ export function Brand({ href = "/" }: { href?: string }) {
     </Link>
   );
 }
-export function ThemeSwitch() {
-  return <PanelThemeControl className={styles.themeControl} label="Color theme" />;
+export function ThemeSwitch({ header = false }: { header?: boolean }) {
+  return (
+    <PanelThemeControl
+      className={`${styles.themeControl} ${header ? styles.headerThemeControl : ""}`}
+      label="Color theme"
+    />
+  );
 }
 const icons: Record<string, LucideIcon> = {
   grid: LayoutGrid,

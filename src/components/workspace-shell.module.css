@@ -613,3 +613,67 @@
     margin-left: auto;
   }
 }
+
+@media (max-width: 780px) {
+  .shell .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    gap: 6px 8px;
+  }
+
+  .shell .topbar > div:first-child,
+  .shell .topbar .accountHeaderActions {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  /* Let the navigation button share the first row with the workspace title. */
+  :global(.pf-dashboard-toolbar):has(.sharedToolbar) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 8px;
+  }
+
+  :global(.pf-toolbar-content):has(.sharedToolbar),
+  .sharedToolbar {
+    display: contents;
+  }
+
+  .toolbarLocation {
+    width: auto;
+    gap: 8px;
+  }
+
+  .toolbarLocation > span:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toolbarLocation > strong:first-of-type {
+    flex: 0 0 auto;
+  }
+
+  .accountHeaderActions {
+    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .shell .topbar .accountHeaderActions {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .accountLogoutButton {
+    align-self: end;
+  }
+}
